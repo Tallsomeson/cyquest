@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdultRouteImport } from './routes/adult'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MissionsRouteImport } from './routes/missions'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as RewardsRouteImport } from './routes/rewards'
@@ -17,6 +19,16 @@ import { Route as RewardsRouteImport } from './routes/rewards'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdultRoute = AdultRouteImport.update({
+  id: '/adult',
+  path: '/adult',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissionsRoute = MissionsRouteImport.update({
@@ -37,12 +49,16 @@ const RewardsRoute = RewardsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adult': typeof AdultRoute
+  '/login': typeof LoginRoute
   '/missions': typeof MissionsRoute
   '/progress': typeof ProgressRoute
   '/rewards': typeof RewardsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adult': typeof AdultRoute
+  '/login': typeof LoginRoute
   '/missions': typeof MissionsRoute
   '/progress': typeof ProgressRoute
   '/rewards': typeof RewardsRoute
@@ -50,20 +66,31 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adult': typeof AdultRoute
+  '/login': typeof LoginRoute
   '/missions': typeof MissionsRoute
   '/progress': typeof ProgressRoute
   '/rewards': typeof RewardsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/missions' | '/progress' | '/rewards'
+  fullPaths: '/' | '/adult' | '/login' | '/missions' | '/progress' | '/rewards'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/missions' | '/progress' | '/rewards'
-  id: '__root__' | '/' | '/missions' | '/progress' | '/rewards'
+  to: '/' | '/adult' | '/login' | '/missions' | '/progress' | '/rewards'
+  id:
+    | '__root__'
+    | '/'
+    | '/adult'
+    | '/login'
+    | '/missions'
+    | '/progress'
+    | '/rewards'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdultRoute: typeof AdultRoute
+  LoginRoute: typeof LoginRoute
   MissionsRoute: typeof MissionsRoute
   ProgressRoute: typeof ProgressRoute
   RewardsRoute: typeof RewardsRoute
@@ -76,6 +103,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adult': {
+      id: '/adult'
+      path: '/adult'
+      fullPath: '/adult'
+      preLoaderRoute: typeof AdultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/missions': {
@@ -104,6 +145,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdultRoute: AdultRoute,
+  LoginRoute: LoginRoute,
   MissionsRoute: MissionsRoute,
   ProgressRoute: ProgressRoute,
   RewardsRoute: RewardsRoute,

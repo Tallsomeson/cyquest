@@ -1,0 +1,4 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { pageHead } from '@/lib/ecoquest';
+export const Route = createFileRoute('/login')({ head: () => pageHead('Adult accounts', 'Adult-supervised accounts for EcoQuest.'), component: LoginPage });
+function LoginPage() { return <div className="page-content"><div className="auth-card"><div className="modal-emoji">🌱</div><h1>Grown-up accounts</h1><p>Account setup is not finished yet. For now, explore the clearly labeled sample adventure without entering personal information.</p><div className="form-alert">Do not invite real children or promise rewards yet. Private child management and the full verification journey still need to be completed and tested.</div><Link to="/" className="primary-button">Explore the sample adventure</Link></div></div>; }
