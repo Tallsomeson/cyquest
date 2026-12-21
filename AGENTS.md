@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## EcoQuest architecture
+- Use TanStack Start routes and Lovable Cloud Auth for adult accounts; child profiles are supervised records, not accounts.
+- Enforce group, partner and reward permissions in database policies and transactional RPC functions; browser role views are not security boundaries.
+- Keep educational points separate from monetary offers; demonstration data never represents funded real rewards.
